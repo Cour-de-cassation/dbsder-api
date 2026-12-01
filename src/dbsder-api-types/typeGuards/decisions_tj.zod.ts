@@ -1,6 +1,8 @@
 import { z } from 'zod'
 
 import {
+  JurisdictionType,
+  Origin,
   zBlocOccultation,
   zEvents,
   zLabelStatus,
@@ -46,7 +48,8 @@ export const decisionTjSchema = z.object({
   _id: zObjectId,
   decisionId: z.string(),
   sourceId: z.number(),
-  sourceName: z.literal('juritj'),
+  sourceName: z.literal(Origin.JURITJ),
+  jurisdictionType: z.literal(JurisdictionType.TJ),
   events: zEvents.optional(),
   _rev: z.number().or(z.nan()).optional(),
   __v: z.number().or(z.nan()),
@@ -112,7 +115,7 @@ export function hasSourceNameTj(x: Decision): x is DecisionTj
 export function hasSourceNameTj(
   x: Decision | UnIdentifiedDecision
 ): x is DecisionTj | UnIdentifiedDecisionTj {
-  return x.sourceName === 'juritj'
+  return x.sourceName === Origin.JURITJ
 }
 
 export function parseDecisionTj(x: unknown): UnIdentifiedDecisionTj {

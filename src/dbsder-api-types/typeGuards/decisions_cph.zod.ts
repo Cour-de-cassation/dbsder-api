@@ -1,6 +1,8 @@
 import { z } from 'zod'
 
 import {
+  JurisdictionType,
+  Origin,
   zBlocOccultation,
   zEvents,
   zLabelStatus,
@@ -18,7 +20,8 @@ export const decisionCphSchema = z.object({
   _id: zObjectId,
   decisionId: z.string(),
   sourceId: z.string(),
-  sourceName: z.literal('portalis-cph'),
+  sourceName: z.literal(Origin.PORTALIS_CPH),
+  jurisdictionType: z.literal(JurisdictionType.CPH),
   events: zEvents.optional(),
   portalisNumber: z.string(),
   originalText: z.string(),
@@ -64,7 +67,7 @@ export function hasSourceNameCph(x: Decision): x is DecisionCph
 export function hasSourceNameCph(
   x: Decision | UnIdentifiedDecision
 ): x is DecisionCph | UnIdentifiedDecisionCph {
-  return x.sourceName === 'portalis-cph'
+  return x.sourceName === Origin.PORTALIS_CPH
 }
 
 export function parseDecisionCph(x: unknown): UnIdentifiedDecisionCph {
