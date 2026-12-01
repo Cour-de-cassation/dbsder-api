@@ -48,7 +48,7 @@ jobs:
         run: npm i
 
       - name: Build types package
-        run: tsc -p tsconfig.types.json
+        run: npx tsc -p tsconfig.types.json
 
       - name: Copy package.json to dist output
         run: cp package.json dist-types/package.json
