@@ -6,7 +6,7 @@ import { fetchJurisdictionByCode } from '../services/codeJurisdiction/handler'
 const app = Router()
 
 app.get(
-  '/codejurisdiction/:codeJurisdiction',
+  '/codejurisdictions/:codeJurisdiction',
   async (req, res, next) => {
     try {
       const codeJurisdiction = req.params.codeJurisdiction
