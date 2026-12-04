@@ -9,6 +9,7 @@ import {
   zOccultation,
   zPublishStatus,
   zRaisonInteretParticulier,
+  zRelecture,
   zSuiviOccultation,
   zZoning
 } from './common.zod'
@@ -76,7 +77,8 @@ export const decisionCaV2Schema = z.object({
   raisonInteretParticulier: zRaisonInteretParticulier.nullable(),
   solution: z.string().optional(),
   decatt: zDecisionAttaquee.nullable().optional(),
-  filenameSource: z.string().optional()
+  filenameSource: z.string().optional(),
+  relecture: zRelecture.optional()
 })
 export type DecisionCaV2 = z.infer<typeof decisionCaV2Schema>
 export type UnIdentifiedDecisionCaV2 = Omit<DecisionCaV2, '_id'>

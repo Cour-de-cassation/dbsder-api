@@ -9,6 +9,7 @@ import {
   zOccultation,
   zPublishStatus,
   zQualitePartie,
+  zRelecture,
   zTypePartie,
   zZoning
 } from './common.zod'
@@ -111,7 +112,8 @@ export const decisionTcomSchema = z.object({
   libelleMatiere: z.string().nullable().optional(),
   composition: z.array(compositionTcomSchema).nullable().optional(),
   motifsSecretAffaires: z.boolean(),
-  motifsDebatsChambreConseil: z.boolean()
+  motifsDebatsChambreConseil: z.boolean(),
+  relecture: zRelecture.optional()
 })
 export type DecisionTcom = z.infer<typeof decisionTcomSchema>
 export type UnIdentifiedDecisionTcom = Omit<DecisionTcom, '_id'>

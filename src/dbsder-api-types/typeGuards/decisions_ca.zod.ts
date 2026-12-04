@@ -11,6 +11,7 @@ import {
   zPublishStatus,
   zQualitePartie,
   zRaisonInteretParticulier,
+  zRelecture,
   zSuiviOccultation,
   zTypePartie,
   zZoning
@@ -99,7 +100,8 @@ export const decisionCaSchema = z.object({
   locked: z.literal(false),
   analysis: decisionAnalysisCaSchema,
   formation: z.null().optional(),
-  raisonInteretParticulier: zRaisonInteretParticulier.nullable()
+  raisonInteretParticulier: zRaisonInteretParticulier.nullable(),
+  relecture: zRelecture.optional()
 })
 export type DecisionCa = z.infer<typeof decisionCaSchema>
 export type UnIdentifiedDecisionCa = Omit<DecisionCa, '_id'>
