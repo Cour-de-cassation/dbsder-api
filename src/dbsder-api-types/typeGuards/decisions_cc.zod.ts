@@ -105,7 +105,7 @@ export const decisionCcSchema = z.object({
   parties: z.union([z.array(z.array(z.unknown())), z.object({})]).optional(),
   recommandationOccultation: z.null().optional(),
   selection: z.literal(false).optional(),
-  relecture: zRelecture.optional()
+  relecture: zRelecture.nullable()
 })
 export type DecisionCc = z.infer<typeof decisionCcSchema>
 

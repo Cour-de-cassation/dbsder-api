@@ -55,7 +55,7 @@ export const decisionCphSchema = z.object({
   filenameSource: z.string(),
   rawFileId: z.string().optional(),
   raisonInteretParticulier: zRaisonInteretParticulier.nullable(),
-  relecture: zRelecture.optional()
+  relecture: zRelecture.nullable()
 })
 export type DecisionCph = z.infer<typeof decisionCphSchema>
 export type UnIdentifiedDecisionCph = Omit<DecisionCph, '_id'>

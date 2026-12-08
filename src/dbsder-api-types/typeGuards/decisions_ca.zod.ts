@@ -101,7 +101,7 @@ export const decisionCaSchema = z.object({
   analysis: decisionAnalysisCaSchema,
   formation: z.null().optional(),
   raisonInteretParticulier: zRaisonInteretParticulier.nullable(),
-  relecture: zRelecture.optional()
+  relecture: zRelecture.nullable()
 })
 export type DecisionCa = z.infer<typeof decisionCaSchema>
 export type UnIdentifiedDecisionCa = Omit<DecisionCa, '_id'>

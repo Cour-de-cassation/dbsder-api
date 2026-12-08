@@ -113,7 +113,7 @@ export const decisionTcomSchema = z.object({
   composition: z.array(compositionTcomSchema).nullable().optional(),
   motifsSecretAffaires: z.boolean(),
   motifsDebatsChambreConseil: z.boolean(),
-  relecture: zRelecture.optional()
+  relecture: zRelecture.nullable()
 })
 export type DecisionTcom = z.infer<typeof decisionTcomSchema>
 export type UnIdentifiedDecisionTcom = Omit<DecisionTcom, '_id'>

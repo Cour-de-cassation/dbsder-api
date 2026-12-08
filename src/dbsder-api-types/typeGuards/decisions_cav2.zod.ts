@@ -78,7 +78,7 @@ export const decisionCaV2Schema = z.object({
   solution: z.string().optional(),
   decatt: zDecisionAttaquee.nullable().optional(),
   filenameSource: z.string().optional(),
-  relecture: zRelecture.optional()
+  relecture: zRelecture.nullable()
 })
 export type DecisionCaV2 = z.infer<typeof decisionCaV2Schema>
 export type UnIdentifiedDecisionCaV2 = Omit<DecisionCaV2, '_id'>

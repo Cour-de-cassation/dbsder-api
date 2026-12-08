@@ -103,7 +103,7 @@ export const decisionTjSchema = z.object({
   publication: z.array(z.never()),
   decisionAssociee: decisionAssocieeTJSchema.nullable().optional(),
   raisonInteretParticulier: zRaisonInteretParticulier.nullable(),
-  relecture: zRelecture.optional()
+  relecture: zRelecture.nullable()
 })
 export type DecisionTj = z.infer<typeof decisionTjSchema>
 export type UnIdentifiedDecisionTj = Omit<DecisionTj, '_id'>
