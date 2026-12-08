@@ -9,6 +9,7 @@ import {
   zOccultation,
   zPseudoStatus,
   zPublishStatus,
+  zRelecture,
   zZoning
 } from './common.zod'
 import { Decision, UnIdentifiedDecision } from './index'
@@ -103,7 +104,8 @@ export const decisionCcSchema = z.object({
   isLoadedInLabel: z.boolean().optional(),
   parties: z.union([z.array(z.array(z.unknown())), z.object({})]).optional(),
   recommandationOccultation: z.null().optional(),
-  selection: z.literal(false).optional()
+  selection: z.literal(false).optional(),
+  relecture: zRelecture.nullable()
 })
 export type DecisionCc = z.infer<typeof decisionCcSchema>
 

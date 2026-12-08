@@ -9,6 +9,7 @@ import {
   zOccultation,
   zPublishStatus,
   zRaisonInteretParticulier,
+  zRelecture,
   zSuiviOccultation,
   zZoning
 } from './common.zod'
@@ -53,7 +54,8 @@ export const decisionCphSchema = z.object({
   indicateurQPC: z.boolean().optional(),
   filenameSource: z.string(),
   rawFileId: z.string().optional(),
-  raisonInteretParticulier: zRaisonInteretParticulier.nullable()
+  raisonInteretParticulier: zRaisonInteretParticulier.nullable(),
+  relecture: zRelecture.nullable()
 })
 export type DecisionCph = z.infer<typeof decisionCphSchema>
 export type UnIdentifiedDecisionCph = Omit<DecisionCph, '_id'>
