@@ -95,10 +95,7 @@ export function parseUnIdentifiedDecisionSupported(x: unknown): UnIdentifiedDeci
 }
 
 export function idDecisionSupported(x: Decision): x is DecisionSupported {
-  return (
-    x.sourceName !== 'dila' ||
-    x.publishStatus === PublishStatus.UNPUBLISHED
-  )
+  return x.sourceName !== 'dila' || x.publishStatus === PublishStatus.UNPUBLISHED
 }
 
 export type DecisionListFilters = {
