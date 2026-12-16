@@ -151,7 +151,6 @@ export async function updateDecisionDila(
   previousDecision: Decision,
   updateFields: UpdatableDecisionFields
 ): Promise<Decision> {
-
   if (previousDecision && !idDecisionDilaSupported(previousDecision))
     throw new NotSupported('decision.sourceName', `${previousDecision.sourceName}`)
 
