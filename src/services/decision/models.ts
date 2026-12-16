@@ -16,7 +16,7 @@ import {
   DecisionCph as DecisionCphPayload,
   ParseError,
   DecisionCaV2,
-  PublishStatus
+  DecisionDila
 } from '@dbsder-api-types'
 import { NotSupported, toNotSupported, UnexpectedError } from '../error'
 import { IdParse, serializeModelWithId } from '../../utils/serializeId'
@@ -25,7 +25,7 @@ import { IdParse, serializeModelWithId } from '../../utils/serializeId'
 // Création du type de décision supportée
 //####################################################################
 
-type DecisionPayloadSupported = DecisionPayload & {
+type DecisionPayloadSupported = Exclude<DecisionPayload, DecisionDilaPayload> & {
   originalText: string // Warn: current model accept empty but new data doesn't
 }
 
@@ -95,7 +95,11 @@ export function parseUnIdentifiedDecisionSupported(x: unknown): UnIdentifiedDeci
 }
 
 export function idDecisionSupported(x: Decision): x is DecisionSupported {
-  return x.sourceName !== 'dila' || x.publishStatus === PublishStatus.UNPUBLISHED
+  return x.sourceName !== 'dila'
+}
+
+export function idDecisionDilaSupported(x: unknown): x is DecisionDila {
+  return typeof x === 'object' && x !== null && 'sourceName' in x && x.sourceName === 'dila'
 }
 
 export type DecisionListFilters = {

@@ -1,8 +1,9 @@
-import { LabelStatus } from '@dbsder-api-types'
+import { DecisionDila, LabelStatus } from '@dbsder-api-types'
 import {
   Decision,
   DecisionListFilters,
   DecisionSupported,
+  idDecisionDilaSupported,
   idDecisionSupported,
   mapDecisionIntoUniqueFilters,
   mapDecisionListFiltersIntoDbFilters,
@@ -137,6 +138,25 @@ export async function updateDecision(
 
   const filter = { _id: targetId, sourceName: previousDecision.sourceName }
   const decision = await findAndUpdateDecision(filter, { ...updateFields, events })
+  if (!decision)
+    throw new NotFound(
+      'Decision',
+      `Decision missing for id: ${filter._id} and sourceName: ${filter.sourceName}`
+    )
+  return decision
+}
+
+export async function updateDecisionDila(
+  targetId: Decision['_id'],
+  previousDecision: Decision,
+  updateFields: UpdatableDecisionFields
+): Promise<Decision> {
+
+  if (previousDecision && !idDecisionDilaSupported(previousDecision))
+    throw new NotSupported('decision.sourceName', `${previousDecision.sourceName}`)
+
+  const filter = { _id: targetId, sourceName: previousDecision.sourceName }
+  const decision = await findAndUpdateDecision(filter, { ...updateFields })
   if (!decision)
     throw new NotFound(
       'Decision',
