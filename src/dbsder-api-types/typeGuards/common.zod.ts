@@ -117,7 +117,13 @@ export enum BlocOccultation {
   TOUTES_CATEGORIES_SAUF_DATES_ET_PERSONNES_MORALES = 4
 }
 
-export enum LabelRoute {
+export enum Relecture {
+  PAS_DE_RELECTURE = 'pas de relecture',
+  RELECTURE_UNIQUE = 'relecture unique',
+  RELECTURE_DOUBLE = 'relecture double'
+}
+
+export enum RouteFromNac {
   DOUBLE_RELECTURE = 'double',
   RELECTURE_SYSTEMATIQUE = 'systematique',
   RELECTURE_ALEATOIRE_DE_DECISIONS_SENSIBLES = 'aleatoireSensible',
@@ -241,7 +247,9 @@ export type TypePartie = z.infer<typeof zTypePartie>
 
 export const zBlocOccultation = z.enum(BlocOccultation)
 
-export const zLabelRoute = z.enum(LabelRoute)
+export const zRouteFromNac = z.enum(RouteFromNac)
+
+export const zRelecture = z.enum(Relecture)
 
 export const zRaisonInteretParticulier = z.enum(RaisonInteretParticulier)
 

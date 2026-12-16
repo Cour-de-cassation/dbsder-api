@@ -4,7 +4,7 @@ import {
   zBlocOccultation,
   zDebatsPublics,
   zDecisionsPubliques,
-  zLabelRoute,
+  zRouteFromNac,
   zObjectId
 } from './common.zod'
 
@@ -38,7 +38,7 @@ const CodeNacSchema = z.object({
   sousChapitre: sousChapitreSchema.nonoptional(),
   dateDebutValidite: z.date().nonoptional(),
   dateFinValidite: z.date().nullable(),
-  routeRelecture: zLabelRoute.nullable(),
+  routeRelecture: zRouteFromNac.nullable(),
   blocOccultation: zBlocOccultation.nullable(),
   categoriesToOmit: categoriesToOmitSchema.nullable(),
   decisionsPubliques: zDecisionsPubliques.nullable(),
