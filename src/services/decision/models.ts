@@ -94,11 +94,11 @@ export function parseUnIdentifiedDecisionSupported(x: unknown): UnIdentifiedDeci
   }
 }
 
-export function idDecisionSupported(x: Decision): x is DecisionSupported {
+export function isDecisionSupported(x: Decision): x is DecisionSupported {
   return x.sourceName !== 'dila'
 }
 
-export function idDecisionDilaSupported(x: unknown): x is DecisionDila {
+export function isDecisionDilaSupported(x: unknown): x is DecisionDila {
   return typeof x === 'object' && x !== null && 'sourceName' in x && x.sourceName === 'dila'
 }
 
@@ -179,6 +179,7 @@ export type UpdatableDecisionFields =
   | Partial<Omit<DecisionTj, '_id' | 'sourceId' | 'sourceName'>>
   | Partial<Omit<DecisionTcom, '_id' | 'sourceId' | 'sourceName'>>
   | Partial<Omit<DecisionCph, '_id' | 'sourceId' | 'sourceName'>>
+
 export function parseUpdatableDecisionFields(
   sourceName: Decision['sourceName'],
   x: unknown
@@ -186,8 +187,8 @@ export function parseUpdatableDecisionFields(
   try {
     if (typeof x !== 'object' || !x) throw new NotSupported('decisionFields', x)
 
-    if (sourceName === 'dila')
-      throw new NotSupported('updatableDecisionFields', x, "Dbsder-api doesn't handle Dila source")
+    // if (sourceName === 'dila')
+    //   throw new NotSupported('updatableDecisionFields', x, "Dbsder-api doesn't handle Dila source")
 
     const updatableDecisionFields = parsePartialDecision(sourceName, x) as Exclude<
       ReturnType<typeof parsePartialDecision>,

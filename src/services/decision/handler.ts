@@ -3,8 +3,8 @@ import {
   Decision,
   DecisionListFilters,
   DecisionSupported,
-  idDecisionDilaSupported,
-  idDecisionSupported,
+  isDecisionDilaSupported,
+  isDecisionSupported,
   mapDecisionIntoUniqueFilters,
   mapDecisionListFiltersIntoDbFilters,
   UnIdentifiedDecisionSupported,
@@ -78,7 +78,7 @@ export async function saveDecision(decision: UnIdentifiedDecisionSupported): Pro
   const uniqueFilters = mapDecisionIntoUniqueFilters(decision)
   const previousDecision = await findDecision(uniqueFilters)
 
-  if (previousDecision && !idDecisionSupported(previousDecision))
+  if (previousDecision && !isDecisionSupported(previousDecision))
     throw new NotSupported('decision.sourceName', 'dila')
 
   const { firstImportDate, unpublishDate, publishDate, lastImportDate } = computeDates(
@@ -125,7 +125,7 @@ export async function updateDecision(
 ): Promise<Decision> {
   const now = new Date()
 
-  if (previousDecision && !idDecisionSupported(previousDecision))
+  if (previousDecision && !isDecisionSupported(previousDecision))
     throw new NotSupported('decision.sourceName', 'dila')
 
   const events = computePatchEvents(
@@ -151,7 +151,7 @@ export async function updateDecisionDila(
   previousDecision: Decision,
   updateFields: UpdatableDecisionFields
 ): Promise<Decision> {
-  if (previousDecision && !idDecisionDilaSupported(previousDecision))
+  if (previousDecision && !isDecisionDilaSupported(previousDecision))
     throw new NotSupported('decision.sourceName', `${previousDecision.sourceName}`)
 
   const filter = { _id: targetId, sourceName: previousDecision.sourceName }
