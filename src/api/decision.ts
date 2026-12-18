@@ -12,7 +12,8 @@ import {
   fetchDecisions,
   saveDecision,
   updateDecision,
-  deleteDecisionById
+  deleteDecisionById,
+  updateDecisionDila
 } from '../services/decision/handler'
 import { ForbiddenError, MissingValue, NotSupported } from '../services/error'
 import { Service } from '../services/authentication'
@@ -92,6 +93,31 @@ app.patch(
       const decision = await fetchDecisionById(id)
       const updateFields = parsePatchBody(decision.sourceName, req.body)
       const { _id } = await updateDecision(id, decision, updateFields)
+      res.send(
+        serializeModelWithId(
+          {
+            _id,
+            message: 'Decision mise à jour'
+          },
+          '_id'
+        )
+      )
+      next()
+    } catch (err: unknown) {
+      next(err)
+    }
+  },
+  responseLog
+)
+
+app.patch(
+  '/decisions/dila/:id',
+  async (req, res, next) => {
+    try {
+      const { id } = parseModelWithId({ id: req.params.id }, 'id')
+      const decision = await fetchDecisionById(id)
+      const updateFields = parsePatchBody(decision.sourceName, req.body)
+      const { _id } = await updateDecisionDila(id, decision, updateFields)
       res.send(
         serializeModelWithId(
           {

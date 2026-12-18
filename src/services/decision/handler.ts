@@ -3,7 +3,8 @@ import {
   Decision,
   DecisionListFilters,
   DecisionSupported,
-  idDecisionSupported,
+  isDecisionDilaSupported,
+  isDecisionSupported,
   mapDecisionIntoUniqueFilters,
   mapDecisionListFiltersIntoDbFilters,
   UnIdentifiedDecisionSupported,
@@ -77,7 +78,7 @@ export async function saveDecision(decision: UnIdentifiedDecisionSupported): Pro
   const uniqueFilters = mapDecisionIntoUniqueFilters(decision)
   const previousDecision = await findDecision(uniqueFilters)
 
-  if (previousDecision && !idDecisionSupported(previousDecision))
+  if (previousDecision && !isDecisionSupported(previousDecision))
     throw new NotSupported('decision.sourceName', 'dila')
 
   const { firstImportDate, unpublishDate, publishDate, lastImportDate } = computeDates(
@@ -124,7 +125,7 @@ export async function updateDecision(
 ): Promise<Decision> {
   const now = new Date()
 
-  if (previousDecision && !idDecisionSupported(previousDecision))
+  if (previousDecision && !isDecisionSupported(previousDecision))
     throw new NotSupported('decision.sourceName', 'dila')
 
   const events = computePatchEvents(
@@ -137,6 +138,24 @@ export async function updateDecision(
 
   const filter = { _id: targetId, sourceName: previousDecision.sourceName }
   const decision = await findAndUpdateDecision(filter, { ...updateFields, events })
+  if (!decision)
+    throw new NotFound(
+      'Decision',
+      `Decision missing for id: ${filter._id} and sourceName: ${filter.sourceName}`
+    )
+  return decision
+}
+
+export async function updateDecisionDila(
+  targetId: Decision['_id'],
+  previousDecision: Decision,
+  updateFields: UpdatableDecisionFields
+): Promise<Decision> {
+  if (previousDecision && !isDecisionDilaSupported(previousDecision))
+    throw new NotSupported('decision.sourceName', `${previousDecision.sourceName}`)
+
+  const filter = { _id: targetId, sourceName: previousDecision.sourceName }
+  const decision = await findAndUpdateDecision(filter, { ...updateFields })
   if (!decision)
     throw new NotFound(
       'Decision',
